@@ -59,6 +59,8 @@ const pontuais = [
   ["web/src/ui/Access.tsx", "        {children}\n      </div>\n    </div>", "        {children}\n      </div>\n      <a href=\"https://github.com/toolsmktup-frag/ops\" target=\"_blank\" rel=\"noopener noreferrer\" className=\"mt-10 text-sm text-ink-3\">Ops é baseado no Tuff (AGPL-3.0) · código-fonte</a>\n    </div>"],
   // Português pelo idioma do navegador (o Tuff só abre pt se a pessoa escolher em Conta).
   ["web/src/data/tongues.ts", "export const HEARD: readonly Tongue[] = ['en', 'fr', 'es']", "export const HEARD: readonly Tongue[] = ['en', 'fr', 'es', 'pt']"],
+  // A raiz "/" é a página pública do site do Tuff, sempre em inglês. No Ops ela é a entrada: segue o idioma do navegador.
+  ["web/src/data/words.ts", "if (path === '/') return signedIn ? null : 'en'", "if (path === '/') return null"],
   // Fundo da tela de abertura e cor da barra: as da marca.
   ["web/index.html", "#090909", "#0B0A10"],
   ["web/public/manifest.webmanifest", '"background_color": "#f5f5f7"', '"background_color": "#0B0A10"'],
