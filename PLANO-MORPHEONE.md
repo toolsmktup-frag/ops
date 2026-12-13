@@ -38,3 +38,16 @@ git merge vX.Y.Z      # conflito só pode vir de morpheone/ ou da linha do Docke
 ```
 
 Depois, montar e publicar como na fase 4.
+
+## Resultado de 13/12/2026
+
+| Fase | Situação | Imagem | O que saiu |
+|---|---|---|---|
+| 1 · Montar sem mudar | Verde | `9ca00f7` | App saudável, 1 usuário e 1 espaço preservados, `ops.morpheone.com` 200 |
+| 2 · Nome | Verde | `f83a4f2` | 2.071 trocas em 328 arquivos, sem aviso. Telas, título, manifest e e-mails dizem Ops. O texto para os agentes (`AGENT_PROMPT`) continua dizendo Tuff, de propósito |
+| 3 · Marca | Verde | `516aae6`, `d813dd4` | Símbolo, ícones, telas de abertura, Manrope e cores nos dois temas. O Tuff escrevia branco fixo sobre o violeta em 6 lugares: a regra `.bg-accent` do tema corrige no escuro. Português abre pelo idioma do navegador. Contraste mínimo 4,64 nos dois temas, em 1366 e 390 px, 0 abaixo de 4,5, 0 rolagem lateral |
+| 4 · Publicar | Verde | `d813dd4` | Produção com a imagem nova, saudável, conta preservada. Central, homologação e Lucy 200 |
+
+Fotos em `fotos-marca/ops-marca.html` (fora do git). A instância de teste fica parada em `/opt/ops-teste` na 86 (banco próprio; `docker compose start` para usar de novo).
+
+Cadastro aberto: desligado no servidor (`sign_up_open = false`). O link "Criar um espaço de trabalho" aparece na entrada, mas só entra quem for convidado.
