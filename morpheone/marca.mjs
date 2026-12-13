@@ -1,0 +1,86 @@
+// Marca MorpheONE sobre o Tuff, aplicada na montagem da imagem (não fica no git).
+// Troca o nome visível "Tuff" por "Ops" só nos textos que aparecem para quem usa:
+// tabelas de palavras do front, e-mails e erros do servidor, título, manifest e avisos.
+// Não toca em comentário de código, identificador (openTuff, signInToTuff), endereço usetuff
+// nem no crédito da licença. Roda na raiz do repositório: node morpheone/marca.mjs
+import { readdirSync, readFileSync, writeFileSync, statSync, existsSync, cpSync } from "node:fs";
+import { join } from "node:path";
+
+const NOME = "Ops";
+const raiz = process.cwd();
+const alvos = [
+  "web/src/words",
+  "server/src/sent",
+  "server/src/errors",
+  "server/src/words.ts",
+  "web/src/data/title.ts",
+  "web/index.html",
+  "web/public/manifest.webmanifest",
+  "web/public/sw.js",
+];
+// Só a palavra inteira: não pega openTuff nem usetuff.
+const palavra = /(?<![A-Za-z])Tuff(?![A-Za-z])/g;
+// Trechos que precisam continuar dizendo Tuff (crédito e licença).
+const manter = [/baseado no Tuff/g, /based on Tuff/g];
+
+function arquivos(p) {
+  const abs = join(raiz, p);
+  if (!existsSync(abs)) throw new Error(`marca.mjs: não achei ${p} (o Tuff mudou de lugar?)`);
+  if (statSync(abs).isFile()) return [abs];
+  return readdirSync(abs, { recursive: true }).map((f) => join(abs, f)).filter((f) => statSync(f).isFile() && /\.(ts|tsx|html|js|webmanifest|json)$/.test(f));
+}
+
+let trocas = 0, mexidos = 0;
+for (const alvo of alvos) {
+  for (const f of arquivos(alvo)) {
+    const antes = readFileSync(f, "utf8");
+    const guardados = [];
+    let s = antes;
+    for (const m of manter) s = s.replace(m, (x) => `\u0000${guardados.push(x) - 1}\u0000`);
+    s = s.replace(palavra, () => (trocas++, NOME));
+    s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => guardados[Number(i)]);
+    if (s !== antes) { writeFileSync(f, s); mexidos++; }
+  }
+}
+
+// Textos fixos fora das tabelas de palavras: troca exata, arquivo por arquivo.
+// Se o Tuff mudar um deles, a montagem avisa (não para): conferir e ajustar aqui.
+const pontuais = [
+  ["web/src/ui/PublicDoc.tsx", "?? 'Tuff'}", "?? 'Ops'}"],
+  ["web/src/ui/PublicDoc.tsx", ": 'Tuff'", ": 'Ops'"],
+  ["web/src/ui/FeedbackPage.tsx", ": 'Tuff'", ": 'Ops'"],
+  ["web/src/ui/AuditLog.tsx", "? 'Tuff'", "? 'Ops'"],
+  ["web/src/ui/Access.tsx", 'aria-label="Tuff"', 'aria-label="Ops"'],
+  ["server/src/mail.ts", "via Tuff`", "via Ops`"],
+  ["server/src/mail.ts", "'— Tuff'", "'— Ops'"],
+  ["server/src/mail.ts", ">Tuff</td>", ">Ops</td>"],
+  ["server/src/digest.ts", "brand ?? 'Tuff'", "brand ?? 'Ops'"],
+  // Crédito e código-fonte (AGPL-3.0, seção 13) na tela de entrada, que todo mundo vê.
+  ["web/src/ui/Access.tsx", "        {children}\n      </div>\n    </div>", "        {children}\n      </div>\n      <a href=\"https://github.com/toolsmktup-frag/ops\" target=\"_blank\" rel=\"noopener noreferrer\" className=\"mt-10 text-sm text-ink-3\">Ops é baseado no Tuff (AGPL-3.0) · código-fonte</a>\n    </div>"],
+  // Fundo da tela de abertura e cor da barra: as da marca.
+  ["web/index.html", "#090909", "#0B0A10"],
+  ["web/public/manifest.webmanifest", '"background_color": "#f5f5f7"', '"background_color": "#0B0A10"'],
+  ["web/public/manifest.webmanifest", '"theme_color": "#f5f5f7"', '"theme_color": "#0B0A10"'],
+];
+for (const [arq, de, para] of pontuais) {
+  const f = join(raiz, arq);
+  const s = existsSync(f) ? readFileSync(f, "utf8") : "";
+  if (!s.includes(de)) { console.warn(`marca.mjs: AVISO, não achei ${JSON.stringify(de)} em ${arq}`); continue; }
+  writeFileSync(f, s.replaceAll(de, para)); trocas++;
+}
+
+// Ícones, favicon e o que mais estiver em morpheone/public vão por cima de web/public.
+const publico = join(raiz, "morpheone/public");
+if (existsSync(publico)) cpSync(publico, join(raiz, "web/public"), { recursive: true });
+const splash = join(raiz, "morpheone/splash.png");
+if (existsSync(splash)) cpSync(splash, join(raiz, "web/src/splash.png"));
+
+// Tema MorpheONE: anexado ao fim do theme.css, para vencer as variáveis de lá.
+const tema = join(raiz, "morpheone/tema-morpheone.css");
+if (existsSync(tema)) {
+  const css = join(raiz, "web/src/theme.css");
+  writeFileSync(css, readFileSync(css, "utf8") + "\n\n/* --- MorpheONE (morpheone/tema-morpheone.css) --- */\n" + readFileSync(tema, "utf8"));
+}
+
+console.log(`marca.mjs: ${trocas} trocas de nome em ${mexidos} arquivos`);
+if (trocas < 500) throw new Error("marca.mjs: trocas de menos, os textos do Tuff mudaram de lugar");

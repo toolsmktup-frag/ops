@@ -43,6 +43,8 @@ COPY web/package.json web/
 RUN pnpm install --frozen-lockfile
 
 COPY . .
+# MorpheONE: nome "Ops", ícones e tema, aplicados antes da montagem (morpheone/marca.mjs).
+RUN node morpheone/marca.mjs
 
 # The client is a static build; the server is type-checked and compiled.
 # `pnpm build` at the root does both — the same command CI runs, so a green

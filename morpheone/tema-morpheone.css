@@ -1,0 +1,81 @@
+/* MorpheONE sobre o Tuff: cores de ~/morpheone-marca/tokens.css (sem mudar valor) e Manrope.
+   Anexado ao fim do web/src/theme.css na montagem (morpheone/marca.mjs), para vencer as variáveis de lá.
+   O Tuff liga o escuro com <html data-theme="dark">; o resto é o claro. */
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/Manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---- claro: branco com detalhes em violeta profundo ---- */
+:root:not([data-theme='dark']) {
+  --n-0: #ffffff;
+  --n-1: #f6f4fa;
+  --n-2: #f3eff8;
+  --n-3: #e9e3f2;
+  --n-4: #d6cce3;
+  --n-5: #b3a8c3;
+  --n-6: #8c7fa0;
+  --n-7: #675c7a;
+  --n-8: #4a3f5a;
+  --n-9: #160f22;
+  --canvas: #f6f4fa;
+  --chrome: #ffffff;
+  --surface: #ffffff;
+  --sunken: #e9e3f2;
+  --lane: #f3eff8;
+  --panel: #f6f4fa;
+  --card: #ffffff;
+  --side-ink: #675c7a;
+  --hover: rgb(112 53 170 / 0.05);
+  --card-lit: color-mix(in srgb, var(--card) 94%, #7035aa);
+  --line: rgb(22 15 34 / 0.08);
+  --accent: #7035aa;
+  --accent-soft: #f1e9fa;
+  --on-accent: #ffffff;
+  --due: #8a5b00;
+  --danger: #c2283a;
+  --today: #c2283a;
+  --on-today: #ffffff;
+  --glass-accent-tint: rgb(112 53 170 / 0.9);
+}
+
+/* ---- escuro (padrão da marca) ---- */
+:root[data-theme='dark'] {
+  --n-0: #241d31;
+  --n-1: #1b1724;
+  --n-2: #181420;
+  --n-3: #30283e;
+  --n-4: #3f354f;
+  --n-5: #4c405f;
+  --n-6: #8e80a2;
+  --n-7: #a69bb4;
+  --n-8: #c5bdcf;
+  --n-9: #f6f3fa;
+  --canvas: #0b0a10;
+  --chrome: #131019;
+  --surface: #241d31;
+  --sunken: #08070c;
+  --panel: #1b1724;
+  --card: #1b1724;
+  --control: #131019;
+  --side-ink: #a69bb4;
+  --hover: rgb(195 165 255 / 0.06);
+  --card-lit: color-mix(in srgb, var(--card) 94%, #c3a5ff);
+  --line: rgb(246 243 250 / 0.07);
+  --accent: #c3a5ff;
+  --accent-soft: rgb(195 165 255 / 0.14);
+  --on-accent: #160f22;
+  --due: #f4ce75;
+  --danger: #ff8994;
+  --today: #ff8994;
+  --on-today: #160f22;
+  --glass-accent-tint: rgb(112 53 170 / 0.9);
+}
