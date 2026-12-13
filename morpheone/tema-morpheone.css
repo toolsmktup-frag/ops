@@ -79,3 +79,17 @@
   --on-today: #160f22;
   --glass-accent-tint: rgb(112 53 170 / 0.9);
 }
+
+/* O Tuff escreve texto branco fixo sobre o violeta em 6 lugares (style color #fff).
+   A marca proíbe branco sobre o violeta claro do escuro: o texto segue --on-accent. */
+.bg-accent {
+  color: var(--on-accent) !important;
+}
+
+/* Faixas e etiquetas neutras ganham o véu violeta da marca. */
+:root:not([data-theme='dark']) {
+  --badge: rgb(112 53 170 / 0.07);
+}
+:root[data-theme='dark'] {
+  --badge: rgb(195 165 255 / 0.1);
+}
