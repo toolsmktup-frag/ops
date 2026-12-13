@@ -1,0 +1,35 @@
+/* Abertura do Ops (MorpheONE): o Ciclo se monta em ~2 s, uma vez por dia neste aparelho.
+   O app carrega por baixo; tecla, toque, rolagem ou "Pular" entram na hora. */
+#ops-abertura {
+  --fundo:#0B0A10; --texto:#F6F3FA; --destaque:#C3A5FF; --borda:#78668F; --botao:#131019;
+  --l1:#EBDAFF; --l2:#C197F8; --l3:#7E4DB5; --l4:#492571; --n1:#F7F8FC; --n2:#DCE1E8; --n3:#9389AB; --brilho:#9D63F7;
+  position:fixed; inset:0; z-index:2147483000; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:var(--fundo); -webkit-tap-highlight-color:transparent; user-select:none;
+  animation:opsab-sai .4s cubic-bezier(.4,0,.2,1) 1.6s forwards;
+}
+html:not([data-theme='dark']) #ops-abertura {
+  --fundo:#F6F4FA; --texto:#160F22; --destaque:#7035AA; --borda:#8C7FA0; --botao:#FFFFFF;
+  --l1:#B58AF0; --l2:#8A4FD0; --l3:#7035AA; --l4:#4E2380; --n1:#4A3F5A; --n2:#2A2336; --n3:#160F22; --brilho:#9D63F7;
+}
+#ops-abertura.saindo { animation:none; opacity:0; transition:opacity .16s ease-out; pointer-events:none; }
+#ops-abertura svg { width:min(46vmin, 260px); height:auto; overflow:visible; }
+#ops-abertura .lamina, #ops-abertura .losango { transform-box:view-box; transform-origin:0 0; }
+#ops-abertura .lamina { opacity:0; animation:opsab-lamina .9s cubic-bezier(.2,.8,.2,1) forwards; }
+#ops-abertura .lamina:nth-of-type(1) { --dx:-60px; --dy:-50px; animation-delay:.05s; }
+#ops-abertura .lamina:nth-of-type(2) { --dx:70px;  --dy:-35px; animation-delay:.14s; }
+#ops-abertura .lamina:nth-of-type(3) { --dx:10px;  --dy:75px;  animation-delay:.23s; }
+#ops-abertura .losango { opacity:0; animation:opsab-losango .42s cubic-bezier(.3,1.5,.5,1) .78s forwards; }
+#ops-abertura .aura { opacity:0; transform-box:view-box; transform-origin:0 0; animation:opsab-aura .7s ease-out .95s forwards; }
+#ops-abertura .nome { margin-top:clamp(20px,4vmin,32px); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0; animation:opsab-nome .5s ease-out .85s forwards; }
+#ops-abertura .nome b { font:700 clamp(34px,7vmin,52px)/1 Manrope, system-ui, sans-serif; letter-spacing:-.01em; color:var(--texto); }
+#ops-abertura .nome small { font:600 clamp(10px,1.6vmin,12px)/1 Manrope, system-ui, sans-serif; letter-spacing:.42em; padding-left:.42em; text-transform:uppercase; color:var(--destaque); }
+#ops-abertura .acoes { position:absolute; right:max(16px, env(safe-area-inset-right)); bottom:max(16px, env(safe-area-inset-bottom)); display:flex; gap:8px; }
+#ops-abertura button { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--borda); border-radius:9px; background:var(--botao); color:var(--texto); font:600 13px Manrope, system-ui, sans-serif; cursor:pointer; }
+#ops-abertura button[aria-pressed='true'] { border-color:var(--destaque); color:var(--destaque); }
+#ops-abertura button:focus-visible { outline:2px solid var(--destaque); outline-offset:3px; }
+@keyframes opsab-lamina { from { opacity:0; transform:translate(var(--dx),var(--dy)) rotate(-100deg) scale(.55); } 60% { opacity:1; } to { opacity:1; transform:none; } }
+@keyframes opsab-losango { from { opacity:0; transform:rotate(-90deg) scale(0); } to { opacity:1; transform:none; } }
+@keyframes opsab-aura { 0% { opacity:0; transform:scale(.4); } 35% { opacity:.9; } 100% { opacity:0; transform:scale(1.6); } }
+@keyframes opsab-nome { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes opsab-sai { to { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { #ops-abertura { display:none; } }

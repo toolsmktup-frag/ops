@@ -63,6 +63,21 @@ const pontuais = [
   ["web/src/data/words.ts", "if (path === '/') return signedIn ? null : 'en'", "if (path === '/') return null"],
   // Fundo da tela de abertura e cor da barra: as da marca.
   ["web/index.html", "#090909", "#0B0A10"],
+  ["web/index.html", "#f5f5f7", "#F6F4FA"],
+  // Abertura animada do Ciclo (morpheone/public/abertura): CSS no head, script antes do app.
+  ["web/index.html", "  </head>", "    <link rel=\"stylesheet\" href=\"/abertura/abertura.css\" />\n  </head>"],
+  ["web/index.html", "    <div id=\"root\"></div>", "    <script src=\"/abertura/abertura.js\"></script>\n    <div id=\"root\"></div>"],
+  // Faixa da App Store do Tuff no Safari do iPhone: o Ops não tem app na loja.
+  ["web/index.html", "    <meta name=\"apple-itunes-app\" content=\"app-id=6827503722\" />\n", ""],
+  // Prévia do link (WhatsApp, Slack): do Ops, não do site do Tuff. Já depois da troca de nome.
+  ["web/index.html", "content=\"Ops is a project management app for teams and their AI agents: tasks, chat and docs in one place, at one flat price for the whole team — not per seat.\"", "content=\"Ops: a gestão da operação da MorpheONE. Tarefas, quadros e prazos num lugar só.\""],
+  ["web/index.html", "content=\"https://usetuff.com/\"", "content=\"https://ops.morpheone.com/\""],
+  ["web/index.html", "content=\"Ops — Tasks, docs and chat. One price for the whole team\"", "content=\"Ops · MorpheONE\""],
+  ["web/index.html", "content=\"One simple and fast app for your team and its AI agents — priced for the workspace, not for every seat.\"", "content=\"A gestão da operação da MorpheONE: tarefas, quadros e prazos num lugar só.\""],
+  ["web/index.html", "content=\"https://usetuff.com/og.png\"", "content=\"https://ops.morpheone.com/og.png\""],
+  ["web/index.html", "<meta property=\"og:image:width\" content=\"2400\" />", "<meta property=\"og:image:width\" content=\"1200\" />"],
+  ["web/index.html", "<meta property=\"og:image:height\" content=\"1260\" />", "<meta property=\"og:image:height\" content=\"630\" />"],
+  ["web/index.html", "content=\"Tasks, docs and chat. One price for the whole team — over a project's board in Ops\"", "content=\"Símbolo do Ops, da MorpheONE\""],
   ["web/public/manifest.webmanifest", '"background_color": "#f5f5f7"', '"background_color": "#0B0A10"'],
   ["web/public/manifest.webmanifest", '"theme_color": "#f5f5f7"', '"theme_color": "#0B0A10"'],
 ];
