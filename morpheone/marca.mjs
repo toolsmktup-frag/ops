@@ -57,6 +57,8 @@ const pontuais = [
   ["server/src/digest.ts", "brand ?? 'Tuff'", "brand ?? 'Ops'"],
   // Crédito e código-fonte (AGPL-3.0, seção 13) na tela de entrada, que todo mundo vê.
   ["web/src/ui/Access.tsx", "        {children}\n      </div>\n    </div>", "        {children}\n      </div>\n      <a href=\"https://github.com/toolsmktup-frag/ops\" target=\"_blank\" rel=\"noopener noreferrer\" className=\"mt-10 text-sm text-ink-3\">Ops é baseado no Tuff (AGPL-3.0) · código-fonte</a>\n    </div>"],
+  // Português pelo idioma do navegador (o Tuff só abre pt se a pessoa escolher em Conta).
+  ["web/src/data/tongues.ts", "export const HEARD: readonly Tongue[] = ['en', 'fr', 'es']", "export const HEARD: readonly Tongue[] = ['en', 'fr', 'es', 'pt']"],
   // Fundo da tela de abertura e cor da barra: as da marca.
   ["web/index.html", "#090909", "#0B0A10"],
   ["web/public/manifest.webmanifest", '"background_color": "#f5f5f7"', '"background_color": "#0B0A10"'],
