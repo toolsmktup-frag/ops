@@ -67,6 +67,9 @@ const pontuais = [
   // Abertura animada do Ciclo (morpheone/public/abertura): CSS no head, script antes do app.
   ["web/index.html", "  </head>", "    <link rel=\"stylesheet\" href=\"/abertura/abertura.css\" />\n  </head>"],
   ["web/index.html", "    <div id=\"root\"></div>", "    <script src=\"/abertura/abertura.js\"></script>\n    <div id=\"root\"></div>"],
+  // Arquivos: documento em outra guia (botão do meio, Cmd/Ctrl+clique) e selo "Aberto há N min" (morpheone/public/abas).
+  ["web/index.html", "<link rel=\"stylesheet\" href=\"/abertura/abertura.css\" />", "<link rel=\"stylesheet\" href=\"/abertura/abertura.css\" />\n    <link rel=\"stylesheet\" href=\"/abas/abas.css\" />"],
+  ["web/index.html", "<script src=\"/abertura/abertura.js\"></script>", "<script src=\"/abertura/abertura.js\"></script>\n    <script src=\"/abas/abas.js\"></script>"],
   // Faixa da App Store do Tuff no Safari do iPhone: o Ops não tem app na loja.
   ["web/index.html", "    <meta name=\"apple-itunes-app\" content=\"app-id=6827503722\" />\n", ""],
   // Prévia do link (WhatsApp, Slack): do Ops, não do site do Tuff. Já depois da troca de nome.

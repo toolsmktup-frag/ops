@@ -1,0 +1,27 @@
+/* Ops (MorpheONE): selo dos documentos abertos há pouco (abas.js). Só variáveis do tema: claro e escuro. */
+[data-file][data-ops-aberto] {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+[data-file][data-ops-aberto]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+[data-open-file][data-ops-aberto]::before {
+  content: attr(data-ops-aberto);
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: 1px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
