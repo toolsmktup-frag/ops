@@ -68,7 +68,7 @@ Ponto em aberto: em 16 px o Ciclo e o Núcleo da Central têm o mesmo contorno (
 
 ## Versões no ar
 
-Produção: `ops-morpheone:d021f6c`. Imagens guardadas na 86 para voltar: `1c7ccd4`, `36ee032`, `d813dd4` (marca com o M da empresa), `516aae6`, `f83a4f2`, `9ca00f7`. A oficial é `ghcr.io/usetuff/tuff:1.7.0`.
+Produção: `ops-morpheone:e8869b1` (15/12: Arquivos abrem em outra guia com botão do meio ou Cmd/Ctrl+clique, e selo "Aberto há N min" por 24 h; `morpheone/public/abas`). Imagens guardadas na 86 para voltar: `d021f6c` (`.env.antes-e8869b1`), `1c7ccd4`, `36ee032`, `d813dd4` (marca com o M da empresa), `516aae6`, `f83a4f2`, `9ca00f7`. A oficial é `ghcr.io/usetuff/tuff:1.7.0`.
 
 ## Como mexer e publicar
 
